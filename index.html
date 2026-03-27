@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skyvault — Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo">SKY<span>VAULT</span></div>
+    <p class="tagline">Live weather. Zero fluff.</p>
+  </header>
+
+  <main>
+    <div class="search-bar">
+      <input type="text" id="cityInput" placeholder="Enter city name…" autocomplete="off"/>
+      <button id="searchBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="error-msg" class="error hidden"></div>
+
+    <div id="weather-card" class="weather-card hidden">
+      <div class="card-top">
+        <div>
+          <div id="city-name" class="city-name"></div>
+          <div id="country" class="country"></div>
+        </div>
+        <div id="weather-icon" class="weather-icon"></div>
+      </div>
+
+      <div class="temp-row">
+        <div id="temp" class="temp"></div>
+        <div class="temp-details">
+          <div id="feels-like" class="feels-like"></div>
+          <div id="description" class="description"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-label">Humidity</span>
+          <span id="humidity" class="stat-value"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Wind</span>
+          <span id="wind" class="stat-value"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Visibility</span>
+          <span id="visibility" class="stat-value"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Pressure</span>
+          <span id="pressure" class="stat-value"></span>
+        </div>
+      </div>
+
+      <div class="timestamp" id="timestamp"></div>
+    </div>
+
+    <div id="skeleton" class="weather-card skeleton hidden">
+      <div class="card-top">
+        <div>
+          <div class="skel skel-title"></div>
+          <div class="skel skel-sub"></div>
+        </div>
+        <div class="skel skel-icon"></div>
+      </div>
+      <div class="skel skel-temp"></div>
+      <div class="stats-grid">
+        <div class="skel skel-stat"></div>
+        <div class="skel skel-stat"></div>
+        <div class="skel skel-stat"></div>
+        <div class="skel skel-stat"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Powered by <a href="https://openweathermap.org" target="_blank">OpenWeatherMap API</a></span>
+    <span class="dot">·</span>
+    <span>External CSS · Vanilla JS · REST API</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
